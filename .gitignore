@@ -1,0 +1,31 @@
+
+# --- Datasets: keep folder, ignore contents ---
+evaluation_dataset/*
+!evaluation_dataset/.gitkeep
+
+fer_dataset/*
+!fer_dataset/.gitkeep
+
+raf_processed/*
+!raf_processed/.gitkeep
+
+# --- Ignore specific zip files ---
+RAF.zip
+raf_processed.zip
+
+# --- Static files: ignore music folder only ---
+static/music/*
+!static/music/.gitkeep
+
+# --- Python cache ---
+__pycache__/
+*.py[cod]
+
+# --- Virtual environment ---
+venv/
+
+# --- Jupyter Notebook checkpoints ---
+.ipynb_checkpoints/
+
+# --- Logs ---
+*.log

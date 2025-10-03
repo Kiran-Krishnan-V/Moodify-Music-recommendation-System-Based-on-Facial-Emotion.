@@ -1,0 +1,335 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Comfortaa", sans-serif;
+    text-align: center;
+    color: #DEF2F1;
+    background-color: #17252A;
+
+}
+
+.landing-page {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    background-image: url('/static/backgroundimg3.jpeg');
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+    min-height: 100vh; /* Set landing-page to full viewport height */
+}
+
+.transparent-nav {
+    width: 100%;
+    padding: 20px 0;
+    background: rgba(0, 0, 0, 0.3);
+    position: fixed;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-links li {
+    margin: 0 20px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    font-size: 1.2em;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #00ffaae5;
+}
+
+.hero-content {
+    margin-top: 150px;
+    max-width: 800px;
+    padding: 20px;
+}
+
+.hero-content h1 {
+    font-size: 4em;
+    margin-bottom: 20px;
+    font-family: 'Arial Black', sans-serif;
+}
+
+.hero-content p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+}
+
+#enterAppButton {
+    font-family: "Comfortaa", sans-serif;
+    padding: 15px 30px;
+    background-color: #00ffaae5;
+    color: #17252A;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+#enterAppButton:hover {
+    background-color: #2B7A78;
+    transform: translateY(-3px);
+}
+
+.app-container {
+    display: flex;
+    justify-content: space-around;
+    width: 90%;
+    max-width: 1200px;
+    margin: 20px auto;
+}
+
+.input-section, .video-section {
+    width: 48%;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.input-section {
+    background-color: #2B7A78;
+    color: #FEFFFF;
+}
+
+.video-section {
+    background-color: #3AAF85;
+    color: #FEFFFF;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.input-section h1, .video-section h1 {
+    font-size: 2.2em;
+    margin-bottom: 25px;
+    color: #FEFFFF;
+}
+
+.input-section input[type="text"] {
+    width: calc(100% - 28px);
+    padding: 14px;
+    margin: 12px 0;
+    border-radius: 8px;
+    border: 1px solid #DEF2F1;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #FEFFFF;
+    font-size: 1.15em;
+    transition: border-color 0.3s ease;
+}
+
+.input-section input[type="text"]::placeholder {
+    color: #CCCCCC;
+}
+
+.input-section input[type="text"]:focus {
+    border-color: #64b5f6;
+    outline: none;
+}
+
+.input-section button {
+    padding: 14px 28px;
+    background-color: #DEF2F1;
+    color: #17252A;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.15em;
+    margin-top: 15px;
+    transition: transform 0.3s ease;
+}
+
+.input-section button:hover {
+    transform: scale(1.05);
+    background-color: #DEF2F1;
+}
+
+.video-section video#video {
+    border-radius: 10px;
+    margin-bottom: 25px;
+    max-width: 60%;
+    border: 4px solid white;
+}
+
+.video-section #emotionDisplayContainer {
+    margin-bottom: 25px;
+    position: relative;
+    top: -20px;
+}
+
+.video-section #emotion {
+    font-size: 1.6em;
+    color: #FEFFFF;
+    position: relative;
+    top: -10px;
+}
+
+.video-section #emotionImage {
+    max-width: 150px;
+    position: relative;
+    top: -50px;
+}
+
+#videoContainer {
+    width: 100%;
+    height: auto;
+    position: relative;
+}
+
+#captureButton {
+    font-family: "Comfortaa", sans-serif;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 6px solid #00ffaae5;
+    box-shadow: 2px 5px 10px rgba(0, 0, 0, 0.3);
+    background-color: rgba(255, 255, 255, 0.8);
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    cursor: pointer;
+    outline: none;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+#emotionMusicContainer {
+    text-align: center;
+    margin-top: 20px;
+}
+
+#captureButton:hover {
+    background-color: #2B7A78;
+    filter: brightness(1.1);
+    transform: translateX(-50%) scale(1.1);
+}
+
+#recommendationsDisplay {
+    text-align: left;
+    font-size: 1.2em;
+    color: #333333;
+    min-height: 180px;
+    background-color: #DEF2F1;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 15px;
+    border: 1px solid #2B7A78;
+}
+
+.video-section audio {
+    margin-top: 20px;
+    width: 60%;
+    position: relative;
+    top: -25px;
+}
+
+#getRecommendationsButton {
+    font-family: "Comfortaa", sans-serif;
+}
+
+#playMusicButton {
+    font-family: "Comfortaa", sans-serif;
+    padding: 12px 0px;
+    font-size: 1.2em;
+    background-color: #DEF2F1;
+    color: #17252A;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: transform 0.3s ease, filter 0.3s ease;
+    width: 150px;
+    position: relative;
+    top: -25px
+}
+
+#playMusicButton:hover {
+    transform: scale(1.1);
+    filter: brightness(1.1);
+}
+
+audio {
+    margin-top: 25px;
+    width: 100%;
+}
+
+@media (max-width: 800px) {
+    .app-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .input-section, .video-section {
+        width: 90%;
+        margin-bottom: 20px;
+    }
+}
+
+
+
+/* ... (previous CSS) ... */
+
+/* ... (previous CSS) ... */
+/* ... (previous CSS) ... */
+/* ... (previous CSS) ... */
+/* ... (previous CSS) ... */
+
+.page-section {
+    padding: 50px 20px;
+    text-align: left;
+    background: rgba(0, 0, 0, 0.3);
+    color: #fff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    margin-bottom: 30px;
+}
+
+.page-section h2 {
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.page-section p {
+    font-size: 1.2em;
+    max-width: 800px;
+    margin: 10px auto;
+    line-height: 1.6;
+    text-align: left;
+}
+
+.page-section ul {
+    list-style-type: disc;
+    padding-left: 20px;
+    text-align: left;
+    max-width: 800px;
+    margin: 10px auto;
+}
+
+.page-section li { /* Corrected selector */
+    line-height: 2.0;
+    margin-bottom: 15px;
+    max-width: 700px;
+}
+
+/* Change background color of About Us to orange */
+#about {
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.page-container {
+    width: 100%;
+}
+

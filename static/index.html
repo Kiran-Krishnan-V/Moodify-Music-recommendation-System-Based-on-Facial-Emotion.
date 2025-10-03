@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Moodify</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Big+Shoulders+Stencil:opsz,wght@10..72,100..900&family=Comfortaa:wght@300..700&family=Passion+One:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="landing-page">
+        <nav class="transparent-nav">
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#features">Features</a></li>
+            </ul>
+        </nav>
+        <div class="hero-content">
+            <h1>Moodify</h1>
+            <p>Your personalized music experience, powered by emotion and preference.</p>
+            <button id="enterAppButton">Let's find the music for you!</button>
+        </div>
+    </div>
+    <div id="appContent" style="display: none;">
+        <div class="app-container">
+            <div class="input-section">
+                <h1>MUSIC FOR YOU</h1>
+                <input type="text" id="singerName" placeholder="Singer Name">
+                <input type="text" id="preferredLanguage" placeholder="Preferred Language">
+                <button id="getRecommendationsButton">Get Recommendations</button>
+                <div id="recommendationsDisplay"></div>
+            </div>
+            <div class="video-section">
+                <div class="video-container">
+                    <canvas id="canvas" style="display: none;"></canvas>
+                    <div id="videoContainer" style="position: relative;">
+                        <video id="video" autoplay playsinline></video>
+                        <button id="captureButton" style="position: absolute;">Click</button>
+                    </div>
+                </div>
+                <div id="emotionMusicContainer">
+                    <div id="emotionDisplayContainer">
+                        <p id="emotion">Emotion: </p>
+                    </div>
+                    <img id="emotionImage" src="/static/emotions.png" alt="">
+                    <div id="playMusicButtonContainer">
+                        <button id="playMusicButton">Play Music</button>
+                    </div>
+                </div>
+                <audio id="audio" controls></audio>
+            </div>
+        </div>
+        <script src="/static/script.js"></script>
+    </div>
+
+    <div id="about" class="page-section">
+        <h2>About Us</h2>
+        <p>
+            Welcome to Moodify, your personal music companion. We believe that music is more than just sound; it's an experience, a journey, and a reflection of your emotions.
+        </p>
+        <p>
+            Our mission is to connect you with the right music at the right time. Using advanced emotion recognition technology, Moodify analyzes your feelings and preferences to curate a unique playlist that resonates with your current mood.
+        </p>
+        <p>
+            Moodify was created by a team of passionate developers and music enthusiasts:
+        </p>
+        <ul>
+            <li><strong>Kiran Krishnan V:</strong> <a href="mailto:[developer1@example.com]">kirankrishnanv@gmail.com</a></li>
+            <li><strong>Milan Raj C:</strong> <a href="mailto:[developer1@example.com]">milannraj@gmail.com</a></li>
+            <li><strong>Mithil Ramesh K:</strong> <a href="mailto:[developer1@example.com]">mithilrameshk587@gmail.com</a></li>
+            <li><strong>Sharun K S:</strong> <a href="mailto:[developer1@example.com]">sharunks@gmail.com</a></li>
+        </ul>
+    </div>
+
+    <div id="contact" class="page-section">
+        <h2>Contact Us</h2>
+        <p>
+            We're here to help you with any questions or feedback you might have. 
+        </p>
+        <p>
+            Please feel free to reach out to us through the following channels:
+        </p>
+        <p>
+            Email: support@moodify.com
+        </p>
+        <p>
+            Phone: +1 (555) 123-4567
+        </p>
+    </div>
+
+    <div id="features" class="page-section">
+        <h2>Features</h2>
+        <p>
+            Explore the powerful features that make Moodify your ultimate music companion:
+        </p>
+        <ul>
+            <li><strong>Emotion-based Music Recommendations:</strong> Get personalized playlists based on your real-time emotions.</li>
+            <li><strong>Real-time Emotion Analysis:</strong> Using your camera, Moodify analyzes your facial expressions for accurate mood detection.</li>
+            <li><strong>Singer and Language Filtering:</strong> Refine your music recommendations by specifying a singer and preferred language.</li>
+            <li><strong>Seamless Streaming Integration:</strong> Connect with your favorite music platforms for uninterrupted listening.</li>
+            <li><strong>Mood History:</strong> Track your emotional journey and the music that accompanied it.</li>
+        </ul>
+    </div>
+
+    <script>
+        document.getElementById('enterAppButton').addEventListener('click', function() {
+            document.getElementById('landingPage').style.display = 'none';
+            document.getElementById('appContent').style.display = 'block';
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', function(event) {
+                event.preventDefault(); // Prevent default anchor behavior
+                const targetId = this.getAttribute('href').substring(1); // Get the target ID
+                if (targetId === "home") {
+                    window.scrollTo({ top: 0, behavior: 'smooth' }); // Scroll to top
+                } else {
+                    const targetElement = document.getElementById(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({ behavior: 'smooth' }); // Scroll to the element
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
